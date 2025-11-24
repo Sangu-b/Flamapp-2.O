@@ -2,8 +2,11 @@
 #include <string>
 #include <opencv2/opencv.hpp>
 #include <android/log.h>
+#include "../../gl/GLRenderer.hpp"
 
 #define TAG "NativeLib"
+
+static GLRenderer* gRenderer = nullptr;
 
 extern "C" JNIEXPORT jbyteArray JNICALL
 Java_com_example_flamapp_MainActivity_processFrame(JNIEnv* env, jobject instance, jbyteArray data, jint width, jint height) {
@@ -26,6 +29,37 @@ Java_com_example_flamapp_MainActivity_processFrame(JNIEnv* env, jobject instance
     env->ReleaseByteArrayElements(data, pData, JNI_ABORT);
 
     return result;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_example_flamapp_MainActivity_nativeOnSurfaceCreated(JNIEnv* env, jobject instance) {
+    if (gRenderer == nullptr) {
+        gRenderer = new GLRenderer();
+    }
+    gRenderer->onSurfaceCreated();
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_example_flamapp_MainActivity_nativeOnSurfaceChanged(JNIEnv* env, jobject instance, jint width, jint height) {
+    if (gRenderer != nullptr) {
+        gRenderer->onSurfaceChanged(width, height);
+    }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_example_flamapp_MainActivity_nativeOnDrawFrame(JNIEnv* env, jobject instance) {
+    if (gRenderer != nullptr) {
+        gRenderer->onDrawFrame();
+    }
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_example_flamapp_MainActivity_nativeUpdateTexture(JNIEnv* env, jobject instance, jint width, jint height, jbyteArray data) {
+    if (gRenderer != nullptr) {
+        jbyte* pData = env->GetByteArrayElements(data, NULL);
+        gRenderer->updateTexture(width, height, pData);
+        env->ReleaseByteArrayElements(data, pData, JNI_ABORT);
+    }
 }
 
 // Example stringFromJNI, kept for compilation reference (can be removed later)

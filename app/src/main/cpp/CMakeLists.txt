@@ -13,13 +13,33 @@ message(STATUS "OpenCV libraries: ${OpenCV_LIBS}")
 include_directories(${OpenCV_INCLUDE_DIRS})
 
 add_library(
+
     flamapp-native-lib
+
     SHARED
-    native-lib.cpp)
+
+    native-lib.cpp
+
+    ../../gl/GLRenderer.cpp)
+
+
 
 find_library(log-lib log)
 
+find_library(gles2-lib GLESv2)
+
+
+
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/../../gl)
+
+
+
 target_link_libraries(
+
     flamapp-native-lib
+
     ${OpenCV_LIBS}
-    ${log-lib})
+
+    ${log-lib}
+
+    ${gles2-lib})

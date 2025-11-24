@@ -12,19 +12,24 @@ import androidx.camera.core.Preview;
 import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.lifecycle.ProcessCameraProvider;
-import androidx.camera.view.PreviewView;
+// import androidx.camera.view.PreviewView;
 import com.google.common.util.concurrent.ListenableFuture;
 import java.nio.ByteBuffer;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import android.opengl.GLSurfaceView;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
+
 public class MainActivity extends AppCompatActivity {
 
     private static final int REQUEST_CODE_PERMISSIONS = 10;
     private final String[] REQUIRED_PERMISSIONS = new String[]{Manifest.permission.CAMERA};
 
-    private PreviewView viewFinder;
+    // private PreviewView viewFinder;
+    private GLSurfaceView glSurfaceView;
     private ExecutorService cameraExecutor;
 
     static {
@@ -36,7 +41,27 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        viewFinder = findViewById(R.id.viewFinder);
+        // viewFinder = findViewById(R.id.viewFinder);
+        glSurfaceView = findViewById(R.id.glSurfaceView);
+        glSurfaceView.setEGLContextClientVersion(2);
+        glSurfaceView.setRenderer(new GLSurfaceView.Renderer() {
+            @Override
+            public void onSurfaceCreated(GL10 gl10, EGLConfig eglConfig) {
+                nativeOnSurfaceCreated();
+            }
+
+            @Override
+            public void onSurfaceChanged(GL10 gl10, int width, int height) {
+                nativeOnSurfaceChanged(width, height);
+            }
+
+            @Override
+            public void onDrawFrame(GL10 gl10) {
+                nativeOnDrawFrame();
+            }
+        });
+        glSurfaceView.setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
+
         cameraExecutor = Executors.newSingleThreadExecutor();
 
         if (allPermissionsGranted()) {
@@ -53,7 +78,7 @@ public class MainActivity extends AppCompatActivity {
             try {
                 ProcessCameraProvider cameraProvider = cameraProviderFuture.get();
                 Preview preview = new Preview.Builder().build();
-                preview.setSurfaceProvider(viewFinder.getSurfaceProvider());
+                // preview.setSurfaceProvider(viewFinder.getSurfaceProvider());
 
                 ImageAnalysis imageAnalysis = new ImageAnalysis.Builder()
                         .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_LATEST)
@@ -80,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
                             int height = imageProxy.getHeight();
 
                             byte[] processedData = processFrame(nv21, width, height);
-                            // TODO: Use processedData for OpenGL rendering
+                            glSurfaceView.queueEvent(() -> nativeUpdateTexture(width, height, processedData));
                         }
                         imageProxy.close();
                     }
@@ -124,11 +149,26 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        glSurfaceView.onPause();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        glSurfaceView.onResume();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         cameraExecutor.shutdown();
     }
 
     public native byte[] processFrame(byte[] data, int width, int height);
-
+    public native void nativeOnSurfaceCreated();
+    public native void nativeOnSurfaceChanged(int width, int height);
+    public native void nativeOnDrawFrame();
+    public native void nativeUpdateTexture(int width, int height, byte[] data);
 }
