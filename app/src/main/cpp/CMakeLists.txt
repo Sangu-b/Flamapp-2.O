@@ -1,6 +1,16 @@
-cmake_minimum_required(VERSION 3.22.1 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.4.1 FATAL_ERROR)
 
 project("flamapp-native-lib")
+
+# Set the path to OpenCV's JNI folder within the imported module
+set(OpenCV_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../../opencv/sdk/native/jni)
+
+# Find OpenCV package
+find_package(OpenCV REQUIRED)
+message(STATUS "OpenCV libraries: ${OpenCV_LIBS}")
+
+# Include OpenCV headers
+include_directories(${OpenCV_INCLUDE_DIRS})
 
 add_library(
     flamapp-native-lib
@@ -11,4 +21,5 @@ find_library(log-lib log)
 
 target_link_libraries(
     flamapp-native-lib
+    ${OpenCV_LIBS}
     ${log-lib})
