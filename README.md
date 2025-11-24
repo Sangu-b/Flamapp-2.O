@@ -5,7 +5,7 @@ A real-time edge detection viewer for Android using OpenCV and OpenGL ES.
 ## High-Level Features
 
 - [X] **Android Camera Integration:** Display a live camera feed within the app.
-- [ ] **Real-Time Edge Detection:** Process the camera feed to detect and display edges.
+- [X] **Real-Time Edge Detection:** Process the camera feed to detect and display edges.
 - [ ] **OpenGL Rendering:** Use OpenGL ES to render the processed video stream.
 - [X] **Web Viewer:** A simple web page to display a static processed frame.
 - [ ] **(Bonus)** Toggle between raw and edge-detected feeds.
@@ -21,11 +21,11 @@ A real-time edge detection viewer for Android using OpenCV and OpenGL ES.
     - [X] Manage camera permissions.
 - [X] **JNI (Java Native Interface):**
     - [X] Create JNI bindings to pass camera frame data from Java/Kotlin to C++.
-    - [ ] Define native methods for frame processing.
+    - [X] Define native methods for frame processing.
 - [X] **C++ (OpenCV):**
     - [X] Set up OpenCV for the Android NDK.
-    - [ ] Implement Canny Edge Detection or a Grayscale filter.
-    - [ ] Return the processed image data back to the Java/Kotlin layer or directly to an OpenGL texture.
+    - [X] Implement Canny Edge Detection or a Grayscale filter.
+    - [X] Return the processed image data back to the Java/Kotlin layer or directly to an OpenGL texture.
 - [ ] **OpenGL ES:**
     - [ ] Set up an OpenGL ES 2.0 rendering pipeline.
     - [ ] Render the processed video frames as textures.
