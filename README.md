@@ -17,8 +17,8 @@ A real-time edge detection viewer for Android using OpenCV and OpenGL ES.
 
 - [X] **Android:**
     - [X] Set up a new Android project with NDK support.
-    - [ ] Integrate the camera feed using `TextureView` or `SurfaceTexture`.
-    - [ ] Manage camera permissions.
+    - [X] Integrate the camera feed using `TextureView` or `SurfaceTexture`.
+    - [X] Manage camera permissions.
 - [X] **JNI (Java Native Interface):**
     - [X] Create JNI bindings to pass camera frame data from Java/Kotlin to C++.
     - [ ] Define native methods for frame processing.
@@ -50,7 +50,13 @@ A real-time edge detection viewer for Android using OpenCV and OpenGL ES.
 ## Submission Checklist
 
 - [ ] All "must-have" features are implemented.
-- [ ] The project is pushed to a public GitHub or GitLab repository.
+- [ ] **Push to Remote Repository:** After completing the project, push your entire project (with its clear commit history) to a *public* GitHub or GitLab repository. This is mandatory for evaluation.
+    ```bash
+    # Example commands:
+    git remote add origin <YOUR_REPOSITORY_URL>
+    git branch -M main
+    git push -u origin main
+    ```
 - [ ] The commit history is clean and reflects the development process.
 - [ ] The README includes:
     - [ ] Features implemented (Android + Web).
