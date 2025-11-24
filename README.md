@@ -6,7 +6,7 @@ A real-time edge detection viewer for Android using OpenCV and OpenGL ES.
 
 - [X] **Android Camera Integration:** Display a live camera feed within the app.
 - [X] **Real-Time Edge Detection:** Process the camera feed to detect and display edges.
-- [ ] **OpenGL Rendering:** Use OpenGL ES to render the processed video stream.
+- [X] **OpenGL Rendering:** Use OpenGL ES to render the processed video stream.
 - [X] **Web Viewer:** A simple web page to display a static processed frame.
 - [ ] **(Bonus)** Toggle between raw and edge-detected feeds.
 - [ ] **(Bonus)** Display FPS and processing time.
@@ -26,10 +26,10 @@ A real-time edge detection viewer for Android using OpenCV and OpenGL ES.
     - [X] Set up OpenCV for the Android NDK.
     - [X] Implement Canny Edge Detection or a Grayscale filter.
     - [X] Return the processed image data back to the Java/Kotlin layer or directly to an OpenGL texture.
-- [ ] **OpenGL ES:**
-    - [ ] Set up an OpenGL ES 2.0 rendering pipeline.
-    - [ ] Render the processed video frames as textures.
-    - [ ] Ensure the rendering is performant (10-15 FPS minimum).
+- [X] **OpenGL ES:**
+    - [X] Set up an OpenGL ES 2.0 rendering pipeline.
+    - [X] Render the processed video frames as textures.
+    - [X] Ensure the rendering is performant (10-15 FPS minimum).
 - [X] **TypeScript Web Viewer:**
     - [X] Set up a simple TypeScript project.
     - [X] Create an HTML page to display an image.
